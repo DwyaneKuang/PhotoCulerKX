@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-photo-culler"
+version = "1.0.0"
+description = "Scene-aware AI photo culling pipeline with burst clustering, OpenCLIP, YOLO11n wildlife rescue, and Crete perceptual blur scoring."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "open_clip_torch>=2.24.0",
+    "ultralytics>=8.3.0",
+    "rawpy>=0.21.0",
+    "opencv-python>=4.9.0",
+    "pillow>=10.0.0",
+    "imagehash>=4.3.1",
+    "numpy>=1.24.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+photo-culler = "photo_culler.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

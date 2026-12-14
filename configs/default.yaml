@@ -1,0 +1,76 @@
+# Default configuration for Smart Photo Culler
+
+# Output, caching, and runtime batching behavior
+write_finder_tags: true
+overwrite_xmp: true
+enable_cache: true
+clip_batch_size: 16
+io_workers: 4
+
+# Burst clustering thresholds
+burst_hash_threshold: 8
+burst_time_window_sec: 10.0
+telephoto_burst_eq_focal_mm: 200.0
+telephoto_burst_max_shutter_sec: 0.002
+telephoto_burst_hash_delta: 2
+min_burst_hash_threshold: 4
+
+# Sensor crop factor & super-telephoto YOLO wildlife rescue
+aps_c_crop_factor: 1.5
+telephoto_rescue_eq_focal_mm: 400.0
+yolo_imgsz: 1024
+yolo_conf: 0.25
+yolo_min_area_ratio: 0.0005
+yolo_rescue_max_area_ratio: 0.04
+
+# Orthogonal environment detection (low-light & long-exposure)
+night_brightness_threshold: 65.0
+night_max_overexposed_ratio: 0.05
+night_iso_threshold: 3200
+long_exposure_min_sec: 0.5
+overexposed_pixel_value: 250
+
+# Crete perceptual blur & quality rejection gates
+crete_kernel_size: 9
+crete_grid_size: 8
+sunglasses_prob_threshold: 0.40
+blink_prob_threshold: 0.65
+portrait_face_blur_limit: 0.55
+portrait_no_face_blur_limit: 0.35
+wildlife_box_blur_limit: 0.45
+wildlife_grid_blur_limit: 0.35
+day_scene_blur_limit: 0.28
+night_scene_blur_limit: 0.42
+
+# Highlight overexposure rejection & soft-penalty parameters
+landscape_reject_overexposed: 0.25
+landscape_penalty_overexposed: 0.12
+landscape_penalty_slope: 3.0
+architecture_reject_overexposed: 0.45
+architecture_penalty_overexposed: 0.15
+architecture_penalty_slope: 2.5
+architecture_penalty_cap: 0.8
+
+# Score normalization & CLIP uncertainty penalty
+aes_norm_min: 3.8
+aes_norm_span: 2.2
+sharp_norm_max_blur: 0.38
+sharp_norm_span: 0.24
+portrait_face_norm_max_blur: 0.55
+portrait_face_norm_span: 0.32
+portrait_no_face_sharp_discount: 0.65
+wildlife_no_box_sharp_discount: 0.60
+night_sharp_norm_max_blur: 0.50
+night_sharp_norm_span: 0.28
+clip_confident_prob: 0.55
+clip_confident_margin: 0.18
+clip_low_prob_weight: 2.5
+clip_low_margin_weight: 3.0
+clip_penalty_cap: 1.5
+
+# Star-rating calibration thresholds
+wildlife_min_star5_score: 4.5
+wildlife_star5_percentile: 50.0
+day_star5_percentile: 75.0
+night_star5_percentile: 60.0
+default_star5_fallback_score: 6.0

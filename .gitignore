@@ -1,0 +1,57 @@
+# Model weights
+*.pt
+*.onnx
+*.pth
+
+# Camera RAW, JPEG, sidecar, and report artifacts
+*.RAF
+*.raf
+*.ARW
+*.arw
+*.CR2
+*.cr2
+*.CR3
+*.cr3
+*.NEF
+*.nef
+*.ORF
+*.orf
+*.RW2
+*.rw2
+*.DNG
+*.dng
+*.PEF
+*.pef
+*.SRW
+*.srw
+*.JPG
+*.jpg
+*.JPEG
+*.jpeg
+*.xmp
+*.XMP
+*.csv
+
+# Local legacy prototypes & sample test media
+/main.py
+/main_2.py
+/test/
+
+# Python, caches, & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+.photo_culler_cache*
+venv/
+.venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
